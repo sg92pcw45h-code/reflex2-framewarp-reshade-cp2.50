@@ -1,32 +1,40 @@
 # FrameWarp for Cyberpunk 2077 2.50
 
-**Unofficial Windows preview · Steam 3.0.5813403 · based on [chasmlol's v0.6.0](https://github.com/chasmlol/reflex2-framewarp-reshade/releases/tag/v0.6.0)**
+[Download the 2.50 patch](https://github.com/sg92pcw45h-code/reflex2-framewarp-reshade-cp2.50/releases/download/v0.6.0-cp250.1/FrameWarp-v0.6.0-cp250.1.zip) · [Release notes and checksums](https://github.com/sg92pcw45h-code/reflex2-framewarp-reshade-cp2.50/releases/tag/v0.6.0-cp250.1)
 
-Staying on 2.50 for your mods? This build brings back the camera and look hooks used by **Draw Ahead**, **Movement** and **Gun held still**. It addresses [upstream issue #15](https://github.com/chasmlol/reflex2-framewarp-reshade/issues/15). It changes one ReShade add-on. Your game executable, saves, CET, redscript and existing presets stay untouched.
+I stayed on 2.50 for my mods. [chasmlol's FrameWarp](https://github.com/chasmlol/reflex2-framewarp-reshade) ran on my setup, but [Draw Ahead and Movement were missing from ReShade](https://github.com/chasmlol/reflex2-framewarp-reshade/issues/15). This unofficial patch brings both back and restores the camera correction used by **Gun held still**.
 
-## Get started
+I tested it on a heavily modded **Steam 2.50** installation (Cyberpunk2077.exe version **3.0.5813403**). Other builds are untested. If you're on 2.51, use the original release.
 
-1. Open **Releases** on this repository. Choose the **v0.6.0-cp250.1** preview and download **FrameWarp-v0.6.0-cp250.1.zip** from Assets. GitHub's automatic source archives are for developers.
-2. Check your game build and dependencies in the [installation guide](fw250/INSTALL.md). Already have v0.6.0 running? Close the game and replace only `bin/x64/FrameWarp.addon64`, or install the ZIP as an MO2 override.
-3. Load a save on foot. Open **Home → Add-ons → Frame Warp**. Start at Draw Ahead **0** with Gun held still enabled. Toggle with **F10**, then raise Draw Ahead gradually.
+## Installation
 
-> **Tested on one heavily modded Steam setup.** The log showed all three hooks and active warping. Individual mods, other stores, controllers and every graphics combination have not been independently tested. For 2.51 use [upstream](https://github.com/chasmlol/reflex2-framewarp-reshade). Support for 2.31 and other executable builds is unverified. The add-on itself does not enforce the game hash.
+**Already have FrameWarp v0.6.0 working?** Skip to step 2.
 
-## What to expect
+1. Follow the [original v0.6.0 installation instructions](https://github.com/chasmlol/reflex2-framewarp-reshade/releases/tag/v0.6.0). The patch only includes the replacement add-on and documentation.
+2. Close the game and back up `FrameWarp.addon64` outside the game folder.
+3. Extract the patch ZIP into your Cyberpunk 2077 folder. Replace `bin\x64\FrameWarp.addon64` when prompted.
 
-| Symptom | What to try |
-| --- | --- |
-| Scope housing, reticle or magnified view trails the camera | Lower Draw Ahead, down to zero if necessary. Higher base FPS helped in playtesting. Try F10 to compare. |
-| Long weapons such as LMGs wobble at the muzzle | Keep Gun held still enabled. See the [optional depth test](fw250/INSTALL.md#optional-depth-test). |
-| Third-person vehicle camera wobbles | Toggle off with F10 before driving. Toggle back on after exiting if desired. Automatic vehicle switching is unavailable. |
-| Draw Ahead or Movement missing | Check the effective add-on, the game version and the [three startup lines](fw250/INSTALL.md#verify-the-install). |
+**Mod Organizer 2** users can install the ZIP as a separate mod instead of replacing the file manually. Give it priority over the original add-on and keep the original dependencies enabled.
 
-The experimental second camera adjustment from Optics Test 3 is included. Scope alignment remains an open issue. The add-on's Draw Ahead keyboard shortcuts are disabled in this build. Use the slider. Other mods and the game can still respond to Page Up, so avoid pressing it in menus.
+## In game
 
-## Project
+Enable DLSS and DLSS Frame Generation in Cyberpunk. Load a save on foot, press **Home** and open **Add-ons → Frame Warp**. Leave the separate Frame generation option in ReShade off for the first test.
 
-- [Installation, mod managers, log checks and removal](fw250/INSTALL.md)
-- [Build from the pinned upstream binary and review the changes](fw250/DEVELOPMENT.md)
-- [Release notes and verification hashes](fw250/RELEASE.md)
+Turn on **Gun held still** and start with **Draw Ahead** at zero. Use **F10** to compare FrameWarp on and off, then raise Draw Ahead gradually with the slider. The Draw Ahead hotkeys are disabled in this build.
 
-Credit to **chasmlol** for FrameWarp. This community compatibility patch is independent of the upstream maintainer, NVIDIA and CD PROJEKT RED. [MIT license](fw250/LICENSE). No game files, ReShade, NVIDIA runtime or compiler libraries are distributed here.
+## Known issues
+
+- **Scopes and long weapons.** Some sights, sniper scope images and LMG muzzles can lag behind the camera. Keeping Draw Ahead low helped on my setup, especially at lower base FPS.
+- **Vehicles.** The third-person camera can wobble because FrameWarp stays in first-person mode. I use **F10** to turn it off while driving and back on when I get out.
+
+If Draw Ahead or Movement is still missing, [check the three startup messages in ReShade.log](fw250/INSTALL.md#verify-the-install).
+
+## Removal and updates
+
+Restore your backup or disable the MO2 override before updating the game. The patch doesn't check your game version automatically.
+
+## Building the patch
+
+The [2.50 build script](fw250/build.py) patches the original v0.6.0 add-on. Running the upstream `build.bat` alone won't produce this version. See the [build instructions](fw250/DEVELOPMENT.md) to reproduce the release and verify its checksum.
+
+[MIT license](fw250/LICENSE)
