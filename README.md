@@ -4,8 +4,7 @@
 
 I stayed on 2.50 for my mods. [chasmlol's FrameWarp](https://github.com/chasmlol/reflex2-framewarp-reshade) ran on my setup, but [Draw Ahead and Movement were missing from ReShade](https://github.com/chasmlol/reflex2-framewarp-reshade/issues/15). This unofficial patch brings both back and restores the camera correction used by **Gun held still**.
 
-I tested it on a heavily modded **Steam 2.50** installation (Cyberpunk2077.exe version **3.0.5813403**). Other builds are untested. If you're on 2.51, use the original release.
-
+I tested it on a heavily modded **Steam 2.50** installation (Cyberpunk2077.exe version **3.0.5813403**). It actually worked pretty good. I had like 70ms of latency when I modded the game with path tracing on. But after turning framewarp on to reduce latency to 10ms, frame gen to make it look smoother and Dlss to get more fps so that framewarp creates less artifacts, it worked great for me. I only use gorilla arms, so other than some ui bugs its ok. Aiming with guns is a bit wonky at times depending on how low your fps is.
 ## Installation
 
 **Already have FrameWarp v0.6.0 working?** Skip to step 2.
